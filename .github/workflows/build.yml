@@ -16,7 +16,7 @@ permissions:
 
 env:
   # renovate: datasource=docker depName=aquasec/trivy
-  TRIVY_VERSION: 0.76.2
+  TRIVY_VERSION: 0.77.0
 
 concurrency:
   group: build-${{ github.ref }}
