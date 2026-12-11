@@ -22,7 +22,7 @@ ENV GIT_SHA=${GIT_SHA} BUILD_DATE=${BUILD_DATE}
 RUN npm run build
 
 # Étape 2 : serveur HTTP statique (binaire Go sans dépendance).
-FROM dhi.io/golang:1.27.5-debian13-dev@sha256:add235f8af7655d3fe477a814b428828dbf21ed0e201953fa3785603e97ab221 AS server
+FROM dhi.io/golang:1.27.5-debian13-dev@sha256:4f8f4c151b5db4a1500c6bdce24baba3b83a1893876d2388b29834592abd0dea AS server
 WORKDIR /src
 COPY server/ ./
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/gcyb-serve .
