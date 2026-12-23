@@ -7,7 +7,7 @@
 #     contient que le site construit et un serveur Go statique.
 
 # Étape 1 : construction du site Docusaurus.
-FROM dhi.io/node:26.15.1-debian13-dev@sha256:ccd41e196d97e7240b33b7c1cb99ffa239da64172c71170637927d558893725f AS site
+FROM dhi.io/node:26.15.1-debian13-dev@sha256:4aeed04807df4abdb10e1948b253c7235f4837db468f1abd4e009801fa93d5fe AS site
 ENV FORCE_COLOR=0
 WORKDIR /opt/docusaurus
 ## Dépendances d'abord (cache Docker tant que le lock ne change pas).
@@ -22,7 +22,7 @@ ENV GIT_SHA=${GIT_SHA} BUILD_DATE=${BUILD_DATE}
 RUN npm run build
 
 # Étape 2 : serveur HTTP statique (binaire Go sans dépendance).
-FROM dhi.io/golang:1.27.5-debian13-dev@sha256:96d806c2db501bfef331362e2e63e046978fe86702beae0024cf0b243eb03bbd AS server
+FROM dhi.io/golang:1.27.5-debian13-dev@sha256:cba9aa490f8c2782d345dce21890facaf7b3b172058a13f504235a93643dd1bb AS server
 WORKDIR /src
 COPY server/ ./
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/gcyb-serve .
