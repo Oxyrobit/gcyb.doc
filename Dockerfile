@@ -7,7 +7,7 @@
 #     contient que le site construit et un serveur Go statique.
 
 # Étape 1 : construction du site Docusaurus.
-FROM dhi.io/node:26.15.1-debian13-dev@sha256:135c60ce88a4c3cd0087aa67d9b6498ee68130c6b313059a459899e66c3b0872 AS site
+FROM dhi.io/node:26.15.1-debian13-dev@sha256:ab82fa9c4424d4371abb93bba8d0683e444c212d1be82bfc2a4302eef123dcf6 AS site
 ENV FORCE_COLOR=0
 WORKDIR /opt/docusaurus
 ## Dépendances d'abord (cache Docker tant que le lock ne change pas).
